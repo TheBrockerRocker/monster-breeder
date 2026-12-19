@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "monster_breeder",
-  "version": "${version}",
+  "version": "${mod_version}",
   "name": "Monster Breeder",
   "description": "Mix different mobs to make weird yet cool monsters",
   "authors": [
@@ -41,14 +41,14 @@
     "monster_breeder.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.16.14",
-    "minecraft": "~1.21.1",
+    "fabricloader": ">=${fabric_loader_version}",
+    "minecraft": "~${minecraft_version}",
     "java": ">=21",
     "fabric-api": "*"
   },
   "suggests": {
-    "jei": ">=19.8.2.99",
-    "rei": ">=16.0.799"
+    "jei": ">=${jei_version}",
+    "rei": ">=${rei_version}"
   },
   "custom": {
     "modmenu": {
