@@ -15,7 +15,13 @@ import net.brocker.monster_breeder.item.custom.SyringeItem;
 import net.brocker.monster_breeder.recipe.BioReactionRecipe;
 import net.brocker.monster_breeder.recipe.GrowthRecipe;
 import net.brocker.monster_breeder.recipe.ModRecipes;
+import net.brocker.monster_breeder.screen.ModScreenHandlers;
+import net.brocker.monster_breeder.screen.custom.BioReactorChamberScreen;
+import net.brocker.monster_breeder.screen.custom.BioReactorChamberScreenHandler;
+import net.brocker.monster_breeder.screen.custom.GrowthChamberScreen;
+import net.brocker.monster_breeder.screen.custom.GrowthChamberScreenHandler;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.world.ClientWorld;
 import net.minecraft.item.ItemStack;
 import net.minecraft.recipe.RecipeEntry;
 import net.minecraft.recipe.RecipeManager;
@@ -38,15 +44,14 @@ public class JeiPlugin implements IModPlugin {
 
 	@Override
 	public void registerCategories(IRecipeCategoryRegistration registration) {
-		IModPlugin.super.registerCategories(registration);
-
 		registration.addRecipeCategories(new BioReactionRecipeCategory(registration.getJeiHelpers().getGuiHelper()));
 		registration.addRecipeCategories(new GrowthRecipeCategory(registration.getJeiHelpers().getGuiHelper()));
 	}
 
 	@Override
 	public void registerRecipes(IRecipeRegistration registration) {
-		IModPlugin.super.registerRecipes(registration);
+        ClientWorld world = Objects.requireNonNull(MinecraftClient.getInstance().world);
+        RecipeManager manager = world.getRecipeManager();
 
 		registration.addIngredientInfo(ModBlocks.DNA_ALTAR, Text.translatable("block.monster_breeder.dna_altar.description"));
 		registration.addIngredientInfo(ModBlocks.CENTRIFUGE, Text.translatable("block.monster_breeder.centrifuge.description"));
@@ -57,7 +62,6 @@ public class JeiPlugin implements IModPlugin {
 		registration.addIngredientInfo(ModItems.SYRINGE, Text.translatable("monster_breeder.click_to_extract"));
 		registration.addIngredientInfo(ModItems.SYRINGE_ARROW, Text.translatable("monster_breeder.shoot_to_extract"));
 
-		RecipeManager manager = MinecraftClient.getInstance().world.getRecipeManager();
 		List<BioReactionRecipe> bioReactionRecipes = manager
 				.listAllOfType(ModRecipes.BIO_REACTION_TYPE)
 				.stream()
@@ -75,16 +79,48 @@ public class JeiPlugin implements IModPlugin {
 
 	@Override
 	public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
-		IModPlugin.super.registerRecipeCatalysts(registration);
-
 		registration.addRecipeCatalyst(ModBlocks.BIO_REACTION_CHAMBER, BioReactionRecipeCategory.RECIPE_TYPE);
 		registration.addRecipeCatalyst(ModBlocks.GROWTH_CHAMBER, GrowthRecipeCategory.RECIPE_TYPE);
 	}
 
-	@Override
-	public void registerExtraIngredients(IExtraIngredientRegistration registration) {
-		IModPlugin.super.registerExtraIngredients(registration);
+    @Override
+    public void registerRecipeTransferHandlers(IRecipeTransferRegistration registration) {
+        registration.addRecipeTransferHandler(
+                BioReactorChamberScreenHandler.class,
+                ModScreenHandlers.BIO_REACTOR_CHAMBER_SCREEN_HANDLER,
+                BioReactionRecipeCategory.RECIPE_TYPE,
+                0,
+                2,
+                3,
+                36
+        );
+        registration.addRecipeTransferHandler(
+                GrowthChamberScreenHandler.class,
+                ModScreenHandlers.GROWTH_CHAMBER_SCREEN_HANDLER,
+                GrowthRecipeCategory.RECIPE_TYPE,
+                0,
+                1,
+                2,
+                36
+        );
+    }
 
+    @Override
+    public void registerGuiHandlers(IGuiHandlerRegistration registration) {
+        registration.addRecipeClickArea(
+                BioReactorChamberScreen.class,
+                80, 35, 22, 16,
+                BioReactionRecipeCategory.RECIPE_TYPE
+        );
+        registration.addRecipeClickArea(
+                GrowthChamberScreen.class,
+                77, 35, 22, 16,
+                GrowthRecipeCategory.RECIPE_TYPE
+        );
+    }
+
+    @Override
+	public void registerExtraIngredients(IExtraIngredientRegistration registration) {
 		Collection<ItemStack> usedSyringes = new HashSet<>();
 		Collection<ItemStack> usedSyringeArrows = new HashSet<>();
 		DnaUtil.getRegistry()
@@ -109,8 +145,6 @@ public class JeiPlugin implements IModPlugin {
 
 	@Override
 	public void registerItemSubtypes(ISubtypeRegistration registration) {
-		IModPlugin.super.registerItemSubtypes(registration);
-
 		registration.registerSubtypeInterpreter(ModItems.USED_SYRINGE, new BloodTypeSubtypeInterpreter());
 		registration.registerSubtypeInterpreter(ModItems.USED_SYRINGE_ARROW, new BloodTypeSubtypeInterpreter());
 		registration.registerSubtypeInterpreter(ModItems.DNA_SAMPLE, new DnaSubtypeInterpreter());

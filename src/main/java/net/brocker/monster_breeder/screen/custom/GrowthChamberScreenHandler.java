@@ -31,8 +31,8 @@ public class GrowthChamberScreenHandler extends ScreenHandler {
         this.blockEntity = ((GrowthChamberBlockEntity) blockEntity);
         this.propertyDelegate = arrayPropertyDelegate;
 
-        this.addSlot(new FilteredSlot(inventory, 0, 15, 34, this::canInsertIntoSlot));
-        this.addSlot(new FilteredSlot(inventory, 1, 146, 34, this::canInsertIntoSlot));
+        this.addSlot(new FilteredSlot(inventory, 0, 53, 35, this::canInsertIntoSlot));
+        this.addSlot(new FilteredSlot(inventory, 1, 107, 35, this::canInsertIntoSlot));
 
         addPlayerInventory(playerInventory);
         addPlayerHotbar(playerInventory);

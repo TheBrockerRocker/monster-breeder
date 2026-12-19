@@ -31,9 +31,9 @@ public class BioReactorChamberScreenHandler extends ScreenHandler {
         this.blockEntity = ((BioReactionChamberBlockEntity) blockEntity);
         this.propertyDelegate = arrayPropertyDelegate;
 
-        this.addSlot(new FilteredSlot(inventory, 0, 15, 16, this::canInsertIntoSlot));
-        this.addSlot(new FilteredSlot(inventory, 1, 15, 52, this::canInsertIntoSlot));
-        this.addSlot(new FilteredSlot(inventory, 2, 146, 34, this::canInsertIntoSlot));
+        this.addSlot(new FilteredSlot(inventory, 0, 56, 17, this::canInsertIntoSlot));
+        this.addSlot(new FilteredSlot(inventory, 1, 56, 53, this::canInsertIntoSlot));
+        this.addSlot(new FilteredSlot(inventory, 2, 116, 35, this::canInsertIntoSlot));
 
         addPlayerInventory(playerInventory);
         addPlayerHotbar(playerInventory);
@@ -48,7 +48,7 @@ public class BioReactorChamberScreenHandler extends ScreenHandler {
     public int getScaledArrowProgress() {
         float progress = this.propertyDelegate.get(0);
         float maxProgress = this.propertyDelegate.get(1);
-        int arrowPixelSize = 44;
+        int arrowPixelSize = 45;
 
         return maxProgress != 0 && progress != 0 ? (int) Math.ceil(progress * arrowPixelSize / maxProgress) : 0;
     }

@@ -14,7 +14,7 @@ public class FilteredSlot extends Slot {
 
 	@Override
 	public boolean canInsert(ItemStack stack) {
-		return super.canInsert(stack) && filter.test(stack, this);
+		return stack.isEmpty() || filter.test(stack, this);
 	}
 
 	@FunctionalInterface

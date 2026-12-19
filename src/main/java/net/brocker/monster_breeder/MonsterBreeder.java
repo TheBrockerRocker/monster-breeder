@@ -76,7 +76,7 @@ public class MonsterBreeder implements ModInitializer{
         listenToServerLifecycleEvents();
         listenToEntityEvents();
 
-        MidnightConfig.init(MOD_ID, ModConfig.class);
+        MidnightConfig.register(MOD_ID, ModConfig.class);
     }
 
     private void addItemsToItemGroups() {

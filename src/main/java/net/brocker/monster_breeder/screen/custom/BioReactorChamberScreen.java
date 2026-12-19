@@ -29,15 +29,15 @@ public class BioReactorChamberScreen extends HandledScreen<BioReactorChamberScre
         int x = (width - backgroundWidth) / 2;
         int y = (height - backgroundHeight) / 2;
 
-        context.drawTexture(GUI_TEXTURE, x, y, 0, 0, backgroundWidth, backgroundHeight, 176, 166);
+        context.drawTexture(GUI_TEXTURE, x, y, 0, 0, backgroundWidth, backgroundHeight);
 
         renderProgressArrow(context, x, y);
     }
 
     private void renderProgressArrow(DrawContext context, int x, int y) {
         if(handler.isCrafting()) {
-            context.drawTexture(ARROW_TEXTURE, x + 16, y + 34, 0, 0,
-                    handler.getScaledArrowProgress(), 16, 44, 16);
+            context.drawTexture(ARROW_TEXTURE, x + 57, y + 35, 0, 0,
+                    handler.getScaledArrowProgress(), 16, 45, 16);
         }
     }
 

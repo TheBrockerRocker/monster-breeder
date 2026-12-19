@@ -7,29 +7,22 @@ import me.shedaniel.rei.api.client.gui.widgets.Widget;
 import me.shedaniel.rei.api.client.gui.widgets.Widgets;
 import me.shedaniel.rei.api.client.registry.display.DisplayCategory;
 import me.shedaniel.rei.api.common.category.CategoryIdentifier;
-import me.shedaniel.rei.api.common.display.basic.BasicDisplay;
-import me.shedaniel.rei.api.common.util.EntryIngredients;
 import me.shedaniel.rei.api.common.util.EntryStacks;
 import net.brocker.monster_breeder.MonsterBreeder;
 import net.brocker.monster_breeder.block.ModBlocks;
-import net.brocker.monster_breeder.item.custom.DnaSampleItem;
-import net.brocker.monster_breeder.recipe.BioReactionRecipe;
-import net.minecraft.recipe.RecipeEntry;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
-public class BioReactionRecipeCategory implements DisplayCategory<BioReactionRecipeCategory.Display> {
-	public static final CategoryIdentifier<Display> CATEGORY_IDENTIFIER = CategoryIdentifier.of(MonsterBreeder.MOD_ID, "bio_reaction");
-	public static final Identifier TEXTURE = Identifier.of(MonsterBreeder.MOD_ID,
+public class BioReactionRecipeCategory implements DisplayCategory<BioReactionRecipeDisplay> {
+    public static final Identifier TEXTURE = Identifier.of(MonsterBreeder.MOD_ID,
 			"textures/gui/bio_reaction_chamber/jei.png");
 
 	@Override
-	public CategoryIdentifier<? extends Display> getCategoryIdentifier() {
-		return CATEGORY_IDENTIFIER;
+	public CategoryIdentifier<? extends BioReactionRecipeDisplay> getCategoryIdentifier() {
+		return ReiServerPlugin.BIO_REACTION;
 	}
 
 	@Override
@@ -43,7 +36,7 @@ public class BioReactionRecipeCategory implements DisplayCategory<BioReactionRec
 	}
 
 	@Override
-	public List<Widget> setupDisplay(Display display, Rectangle bounds) {
+	public List<Widget> setupDisplay(BioReactionRecipeDisplay display, Rectangle bounds) {
 		Point startPoint = new Point(bounds.getMinX(), bounds.getMinY());
 		List<Widget> widgets = new ArrayList<>();
 
@@ -57,44 +50,25 @@ public class BioReactionRecipeCategory implements DisplayCategory<BioReactionRec
 				getDisplayHeight()
 		));
 
-		widgets.add(Widgets.createSlot(new Point(startPoint.x + 15, startPoint.y + 16))
+		widgets.add(Widgets.createSlot(new Point(startPoint.x + 17, startPoint.y + 17))
 				.entries(display.getInputEntries().get(0)).disableBackground().markInput());
 
-		widgets.add(Widgets.createSlot(new Point(startPoint.x + 15, startPoint.y + 52))
+		widgets.add(Widgets.createSlot(new Point(startPoint.x + 17, startPoint.y + 53))
 				.entries(display.getInputEntries().get(1)).disableBackground().markInput());
 
-		widgets.add(Widgets.createSlot(new Point(startPoint.x + 146, startPoint.y + 34))
-				.entries(display.getOutputEntries().get(0)).disableBackground().markOutput());
+		widgets.add(Widgets.createSlot(new Point(startPoint.x + 77, startPoint.y + 35))
+				.entries(display.getOutputEntries().getFirst()).disableBackground().markOutput());
 
 		return widgets;
 	}
 
 	@Override
-	public int getDisplayWidth(Display display) {
-		return 176;
+	public int getDisplayWidth(BioReactionRecipeDisplay display) {
+		return 114;
 	}
 
 	@Override
 	public int getDisplayHeight() {
 		return 83;
-	}
-
-	public static class Display extends BasicDisplay {
-		public Display(RecipeEntry<BioReactionRecipe> recipeEntry) {
-			super(
-					List.of(
-							EntryIngredients.of(DnaSampleItem.createItemStack(recipeEntry.value().inputItem1())),
-							EntryIngredients.of(DnaSampleItem.createItemStack(recipeEntry.value().inputItem2()))
-					),
-					Collections.singletonList(
-							EntryIngredients.of(DnaSampleItem.createItemStack(recipeEntry.value().output()))
-					)
-			);
-		}
-
-		@Override
-		public CategoryIdentifier<?> getCategoryIdentifier() {
-			return BioReactionRecipeCategory.CATEGORY_IDENTIFIER;
-		}
 	}
 }

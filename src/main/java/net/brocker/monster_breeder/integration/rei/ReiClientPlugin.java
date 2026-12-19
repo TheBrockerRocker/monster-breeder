@@ -1,10 +1,14 @@
 package net.brocker.monster_breeder.integration.rei;
 
+import me.shedaniel.math.Rectangle;
 import me.shedaniel.rei.api.client.plugins.REIClientPlugin;
 import me.shedaniel.rei.api.client.registry.category.CategoryRegistry;
 import me.shedaniel.rei.api.client.registry.display.DisplayRegistry;
 import me.shedaniel.rei.api.client.registry.entry.CollapsibleEntryRegistry;
 import me.shedaniel.rei.api.client.registry.entry.EntryRegistry;
+import me.shedaniel.rei.api.client.registry.screen.ScreenRegistry;
+import me.shedaniel.rei.api.client.registry.transfer.TransferHandlerRegistry;
+import me.shedaniel.rei.api.client.registry.transfer.simple.SimpleTransferHandler;
 import me.shedaniel.rei.api.common.entry.EntryStack;
 import me.shedaniel.rei.api.common.entry.comparison.EntryComparator;
 import me.shedaniel.rei.api.common.entry.comparison.ItemComparatorRegistry;
@@ -23,6 +27,10 @@ import net.brocker.monster_breeder.item.custom.SyringeItem;
 import net.brocker.monster_breeder.recipe.BioReactionRecipe;
 import net.brocker.monster_breeder.recipe.GrowthRecipe;
 import net.brocker.monster_breeder.recipe.ModRecipes;
+import net.brocker.monster_breeder.screen.custom.BioReactorChamberScreen;
+import net.brocker.monster_breeder.screen.custom.BioReactorChamberScreenHandler;
+import net.brocker.monster_breeder.screen.custom.GrowthChamberScreen;
+import net.brocker.monster_breeder.screen.custom.GrowthChamberScreenHandler;
 import net.minecraft.component.ComponentMap;
 import net.minecraft.item.ItemConvertible;
 import net.minecraft.item.ItemStack;
@@ -38,16 +46,16 @@ public class ReiClientPlugin implements REIClientPlugin {
 		registry.add(new BioReactionRecipeCategory());
 		registry.add(new GrowthRecipeCategory());
 
-		registry.addWorkstations(BioReactionRecipeCategory.CATEGORY_IDENTIFIER, EntryStacks.of(ModBlocks.BIO_REACTION_CHAMBER));
-		registry.addWorkstations(GrowthRecipeCategory.CATEGORY_IDENTIFIER, EntryStacks.of(ModBlocks.GROWTH_CHAMBER));
+		registry.addWorkstations(ReiServerPlugin.BIO_REACTION, EntryStacks.of(ModBlocks.BIO_REACTION_CHAMBER));
+		registry.addWorkstations(ReiServerPlugin.GROWTH, EntryStacks.of(ModBlocks.GROWTH_CHAMBER));
 	}
 
 	@Override
 	public void registerDisplays(DisplayRegistry registry) {
 		registry.registerRecipeFiller(BioReactionRecipe.class, ModRecipes.BIO_REACTION_TYPE,
-				BioReactionRecipeCategory.Display::new);
+				BioReactionRecipeDisplay::new);
 		registry.registerRecipeFiller(GrowthRecipe.class, ModRecipes.GROWTH_TYPE,
-				GrowthRecipeCategory.Display::new);
+				GrowthRecipeDisplay::new);
 
 		registerInfo(registry, ModBlocks.DNA_ALTAR, Text.translatable("block.monster_breeder.dna_altar.description"));
 		registerInfo(registry, ModBlocks.CENTRIFUGE, Text.translatable("block.monster_breeder.centrifuge.description"));
@@ -63,7 +71,36 @@ public class ReiClientPlugin implements REIClientPlugin {
 		registry.add(DefaultInformationDisplay.createFromEntry(EntryStacks.of(itemConvertible), itemConvertible.asItem().getName()).lines(text));
 	}
 
-	@Override
+    @Override
+    public void registerScreens(ScreenRegistry registry) {
+        registry.registerContainerClickArea(
+                new Rectangle(80, 35, 22, 16),
+                BioReactorChamberScreen.class,
+                ReiServerPlugin.BIO_REACTION
+        );
+        registry.registerContainerClickArea(
+                new Rectangle(77, 35, 22, 16),
+                GrowthChamberScreen.class,
+                ReiServerPlugin.GROWTH
+        );
+    }
+
+    @SuppressWarnings("UnstableApiUsage")
+    @Override
+    public void registerTransferHandlers(TransferHandlerRegistry registry) {
+        registry.register(SimpleTransferHandler.create(
+                BioReactorChamberScreenHandler.class,
+                ReiServerPlugin.BIO_REACTION,
+                new SimpleTransferHandler.IntRange(0, 2)
+        ));
+        registry.register(SimpleTransferHandler.create(
+                GrowthChamberScreenHandler.class,
+                ReiServerPlugin.GROWTH,
+                new SimpleTransferHandler.IntRange(0, 1)
+        ));
+    }
+
+    @Override
 	public void registerEntries(EntryRegistry registry) {
 		registry.removeEntry(EntryStacks.of(new ItemStack(ModItems.USED_SYRINGE)));
 		registry.removeEntry(EntryStacks.of(new ItemStack(ModItems.USED_SYRINGE_ARROW)));
@@ -90,7 +127,8 @@ public class ReiClientPlugin implements REIClientPlugin {
 		registry.addEntries(usedSyringeArrows);
 	}
 
-	@Override
+	@SuppressWarnings("UnstableApiUsage")
+    @Override
 	public void registerCollapsibleEntries(CollapsibleEntryRegistry registry) {
 		registry.group(
 				MonsterBreeder.identifier("dna_samples"),

@@ -2,6 +2,7 @@ package net.brocker.monster_breeder.integration.jei;
 
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeType;
@@ -10,6 +11,7 @@ import net.brocker.monster_breeder.MonsterBreeder;
 import net.brocker.monster_breeder.block.ModBlocks;
 import net.brocker.monster_breeder.item.custom.DnaSampleItem;
 import net.brocker.monster_breeder.recipe.GrowthRecipe;
+import net.minecraft.client.gui.DrawContext;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import org.jetbrains.annotations.NotNull;
@@ -29,9 +31,7 @@ public class GrowthRecipeCategory implements IRecipeCategory<GrowthRecipe> {
 
 	public GrowthRecipeCategory(IGuiHelper guiHelper) {
 		ICON = guiHelper.createDrawableItemLike(ModBlocks.GROWTH_CHAMBER);
-		BACKGROUND = guiHelper.drawableBuilder(TEXTURE, 0, 0, 176, 83)
-				.setTextureSize(176, 83)
-				.build();
+		BACKGROUND = guiHelper.createDrawable(TEXTURE, 0, 0, getWidth(), getHeight());
 	}
 
 	@Override
@@ -50,23 +50,23 @@ public class GrowthRecipeCategory implements IRecipeCategory<GrowthRecipe> {
 	}
 
 	@Override
-	public @Nullable IDrawable getBackground() {
-		return BACKGROUND;
-	}
-
-	@Override
 	public int getWidth() {
-		return 176;
+		return 102;
 	}
 
 	@Override
 	public int getHeight() {
-		return 83;
+		return 50;
 	}
 
-	@Override
+    @Override
+    public void draw(GrowthRecipe recipe, IRecipeSlotsView recipeSlotsView, DrawContext guiGraphics, double mouseX, double mouseY) {
+        BACKGROUND.draw(guiGraphics);
+    }
+
+    @Override
 	public void setRecipe(IRecipeLayoutBuilder builder, GrowthRecipe recipe, IFocusGroup focuses) {
-		builder.addInputSlot(15, 34).addItemStack(DnaSampleItem.createItemStack(recipe.inputItem()));
-		builder.addOutputSlot(146, 34).addItemStack(DnaSampleItem.createItemStack(recipe.output()));
+		builder.addInputSlot(15, 17).addItemStack(DnaSampleItem.createItemStack(recipe.inputItem()));
+		builder.addOutputSlot(69, 17).addItemStack(DnaSampleItem.createItemStack(recipe.output()));
 	}
 }

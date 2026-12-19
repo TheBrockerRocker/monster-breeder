@@ -29,14 +29,14 @@ public class GrowthChamberScreen extends HandledScreen<GrowthChamberScreenHandle
         int x = (width - backgroundWidth) / 2;
         int y = (height - backgroundHeight) / 2;
 
-        context.drawTexture(GUI_TEXTURE, x, y, 0, 0, backgroundWidth, backgroundHeight, 176, 166);
+        context.drawTexture(GUI_TEXTURE, x, y, 0, 0, backgroundWidth, backgroundHeight);
 
         renderProgressArrow(context, x, y);
     }
 
     private void renderProgressArrow(DrawContext context, int x, int y) {
         if(handler.isCrafting()) {
-            context.drawTexture(ARROW_TEXTURE, x + 38, y + 34, 0, 0,
+            context.drawTexture(ARROW_TEXTURE, x + 77, y + 35, 0, 0,
                     handler.getScaledArrowProgress(), 16, 22, 16);
         }
     }
