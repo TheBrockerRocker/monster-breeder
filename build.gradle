@@ -81,6 +81,9 @@ processResources {
     ]
     inputs.properties replaceProperties
 
+    // Exclude working files from the .jar
+    exclude "**/*.bbmodel" // BlockBench Model
+
 	filesMatching("fabric.mod.json") {
 		expand replaceProperties
 	}

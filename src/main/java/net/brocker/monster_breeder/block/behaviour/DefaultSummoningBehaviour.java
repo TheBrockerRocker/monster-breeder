@@ -19,6 +19,7 @@ import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.RotationAxis;
 import net.minecraft.util.math.random.Random;
 import net.minecraft.world.World;
@@ -72,12 +73,13 @@ public class DefaultSummoningBehaviour<T extends LivingEntity> extends Summoning
 	}
 
 	@Override
-	public void render(DnaAltarBlockEntity blockEntity, @Nullable NbtCompound data, BlockEntityRendererFactory.Context context, float tickDelta, MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light, int overlay) {
+	public void render(DnaAltarBlockEntity blockEntity, @Nullable NbtCompound data, BlockEntityRendererFactory.Context context, float ticks, float tickDelta, MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light, int overlay) {
 		float progress = data != null ? (float) getProgress(data) / maxProgress : 0;
 		float speed = 1 + (progress * 7);
+        float yOffset = MathHelper.sin(ticks / 20) * 0.1F;
 
 		matrices.push();
-		matrices.translate(0.5, 1.3, 0.5);
+		matrices.translate(0.5, 1.4 + yOffset, 0.5);
 		matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(
 				AnimationUtil.getAnimationFrame(DnaAltarBlockEntityRenderer.TICKS.get(blockEntity), 10) * 360 * speed));
 		matrices.scale(0.6f, 0.6f, 0.6f);
@@ -123,7 +125,8 @@ public class DefaultSummoningBehaviour<T extends LivingEntity> extends Summoning
 		return null;
 	}
 
-	protected boolean isSafe(BlockPos pos, World world) {
+	@SuppressWarnings("deprecation")
+    protected boolean isSafe(BlockPos pos, World world) {
 		return world.getBlockState(pos.down()).isSolid()
 				&& world.getBlockState(pos).isAir()
 				&& world.getBlockState(pos.up()).isAir();

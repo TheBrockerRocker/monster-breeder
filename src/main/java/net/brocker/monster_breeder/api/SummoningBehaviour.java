@@ -91,5 +91,5 @@ public abstract class SummoningBehaviour<T extends LivingEntity> {
 	 * @param overlay Overlay texture coordinates used for effects like enchantment glint.
 	 */
 	@ApiStatus.AvailableSince("1.0.0")
-	public abstract void render(DnaAltarBlockEntity blockEntity, @Nullable NbtCompound data, BlockEntityRendererFactory.Context context, float tickDelta, MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light, int overlay);
+	public abstract void render(DnaAltarBlockEntity blockEntity, @Nullable NbtCompound data, BlockEntityRendererFactory.Context context, float ticks, float tickDelta, MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light, int overlay);
 }

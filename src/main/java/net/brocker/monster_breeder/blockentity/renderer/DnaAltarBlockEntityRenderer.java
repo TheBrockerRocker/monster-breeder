@@ -1,6 +1,5 @@
 package net.brocker.monster_breeder.blockentity.renderer;
 
-import net.brocker.monster_breeder.MonsterBreeder;
 import net.brocker.monster_breeder.blockentity.custom.DnaAltarBlockEntity;
 import net.brocker.monster_breeder.util.AnimationUtil;
 import net.minecraft.client.MinecraftClient;
@@ -12,14 +11,15 @@ import net.minecraft.client.render.model.BakedModel;
 import net.minecraft.client.render.model.json.ModelTransformationMode;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.RotationAxis;
 
-import java.util.HashMap;
 import java.util.Map;
+import java.util.WeakHashMap;
 
 public class DnaAltarBlockEntityRenderer implements BlockEntityRenderer<DnaAltarBlockEntity> {
 	protected final BlockEntityRendererFactory.Context context;
-	public static final Map<DnaAltarBlockEntity, Float> TICKS = new HashMap<>();
+	public static final Map<DnaAltarBlockEntity, Float> TICKS = new WeakHashMap<>();
 
 	public DnaAltarBlockEntityRenderer(BlockEntityRendererFactory.Context context) {
 		this.context = context;
@@ -27,12 +27,16 @@ public class DnaAltarBlockEntityRenderer implements BlockEntityRenderer<DnaAltar
 
 	@Override
 	public void render(DnaAltarBlockEntity entity, float tickDelta, MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light, int overlay) {
-		if (!MinecraftClient.getInstance().isPaused()) TICKS.put(entity, TICKS.getOrDefault(entity, 0f) + tickDelta);
+        float ticks = TICKS.getOrDefault(entity, 0f);
+		if (!MinecraftClient.getInstance().isPaused())
+            TICKS.put(entity, ticks + tickDelta);
 
-		if (entity.render(context, tickDelta, matrices, vertexConsumers, light, overlay)) {
+		if (entity.render(context, ticks, tickDelta, matrices, vertexConsumers, light, overlay)) {
+            float yOffset = MathHelper.sin(ticks / 20) * 0.1F;
+
 			matrices.push();
-			matrices.translate(0.5, 1.3, 0.5);
-			matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(AnimationUtil.getAnimationFrame(TICKS.get(entity), 10) * 360));
+            matrices.translate(0.5, 1.4 + yOffset, 0.5);
+            matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(AnimationUtil.getAnimationFrame(ticks, 10) * 360));
 			matrices.scale(0.6f, 0.6f, 0.6f);
 
 			renderItem(entity.getStack(0), matrices, vertexConsumers, light, overlay);

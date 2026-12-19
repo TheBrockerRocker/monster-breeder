@@ -130,12 +130,12 @@ public class DnaAltarBlockEntity extends BlockEntity implements ImplementedInven
         return createNbt(registryLookup);
     }
 
-    public boolean render(BlockEntityRendererFactory.Context context, float tickDelta, MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light, int overlay) {
+    public boolean render(BlockEntityRendererFactory.Context context, float ticks, float tickDelta, MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light, int overlay) {
         if (dna == null) return true;
         SummoningBehaviour<?> behaviour = dna.getSummoningBehaviour();
         if (behaviour == null) return true;
 
-        behaviour.render(this, summoningData, context, tickDelta, matrices, vertexConsumers, light, overlay);
+        behaviour.render(this, summoningData, context, ticks, tickDelta, matrices, vertexConsumers, light, overlay);
         return false;
     }
 }
