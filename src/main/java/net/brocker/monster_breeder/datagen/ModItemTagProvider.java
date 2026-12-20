@@ -18,7 +18,6 @@ public class ModItemTagProvider extends FabricTagProvider<Item> {
 	@Override
 	protected void configure(RegistryWrapper.WrapperLookup wrapperLookup) {
 		getOrCreateTagBuilder(ItemTags.ARROWS)
-				.add(ModItems.SYRINGE_ARROW, ModItems.USED_SYRINGE_ARROW)
-				.setReplace(false);
+				.add(ModItems.SYRINGE_ARROW, ModItems.USED_SYRINGE_ARROW);
 	}
 }

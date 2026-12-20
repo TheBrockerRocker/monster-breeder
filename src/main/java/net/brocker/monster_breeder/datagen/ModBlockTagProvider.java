@@ -18,7 +18,6 @@ public class ModBlockTagProvider extends FabricTagProvider<Block> {
 	@Override
 	protected void configure(RegistryWrapper.WrapperLookup wrapperLookup) {
 		getOrCreateTagBuilder(BlockTags.PICKAXE_MINEABLE)
-				.add(ModBlocks.DNA_ALTAR, ModBlocks.CENTRIFUGE, ModBlocks.BIO_REACTION_CHAMBER, ModBlocks.GROWTH_CHAMBER)
-				.setReplace(false);
+				.add(ModBlocks.DNA_ALTAR, ModBlocks.CENTRIFUGE, ModBlocks.BIO_REACTION_CHAMBER, ModBlocks.GROWTH_CHAMBER);
 	}
 }

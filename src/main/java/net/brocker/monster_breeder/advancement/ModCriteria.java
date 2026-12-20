@@ -10,7 +10,7 @@ public class ModCriteria {
 	public static final SummonedEntityCriterion SUMMONED_ENTITY = register("summoned_entity", new SummonedEntityCriterion());
 
 	public static <T extends Criterion<?>> T register(String id, T criterion) {
-		return Registry.register(Registries.CRITERION, MonsterBreeder.identifier(id), criterion);
+		return Registry.register(Registries.CRITERION, MonsterBreeder.id(id), criterion);
 	}
 
 	@SuppressWarnings("EmptyMethod")

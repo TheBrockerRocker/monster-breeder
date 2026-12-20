@@ -72,7 +72,7 @@ public class MonsterBreederClient implements ClientModInitializer {
     }
 
     private void addModelPredicates() {
-        ModelPredicateProviderRegistry.register(ModItems.USED_SYRINGE, MonsterBreeder.identifier("blood_level"), (stack, world, entity, seed) -> {
+        ModelPredicateProviderRegistry.register(ModItems.USED_SYRINGE, MonsterBreeder.id("blood_level"), (stack, world, entity, seed) -> {
                     float purity = DnaUtil.getPurity(stack);
                     return (float) Math.ceil(purity / 12.5f) / 8f;
                 });

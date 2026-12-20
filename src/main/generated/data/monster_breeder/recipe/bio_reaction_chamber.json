@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "I": {
+      "item": "minecraft:iron_block"
+    },
+    "Q": {
+      "item": "minecraft:smooth_quartz"
+    },
+    "T": {
+      "item": "minecraft:tinted_glass"
+    }
+  },
+  "pattern": [
+    "QQQ",
+    "TDT",
+    "III"
+  ],
+  "result": {
+    "count": 1,
+    "id": "monster_breeder:bio_reaction_chamber"
+  }
+}

@@ -7,9 +7,9 @@ import net.minecraft.util.Identifier;
 import net.minecraft.util.Rarity;
 
 public class ModDna {
-	public static final Identifier UNKNOWN = MonsterBreeder.identifier("unknown");
-	public static final Identifier ENDER_CREEPER = MonsterBreeder.identifier("ender_creeper");
-	public static final Identifier ZOMBIE_CREEPER = MonsterBreeder.identifier("zombie_creeper");
+	public static final Identifier UNKNOWN = MonsterBreeder.id("unknown");
+	public static final Identifier ENDER_CREEPER = MonsterBreeder.id("ender_creeper");
+	public static final Identifier ZOMBIE_CREEPER = MonsterBreeder.id("zombie_creeper");
 
 	public static void registerModDna() {
 		DnaBuilder.create(ModEntities.ENDER_CREEPER.getTranslationKey())

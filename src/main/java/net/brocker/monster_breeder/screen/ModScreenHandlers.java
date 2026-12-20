@@ -12,15 +12,15 @@ import net.minecraft.util.math.BlockPos;
 
 public class ModScreenHandlers {
     public static final ScreenHandlerType<CentrifugeScreenHandler> CENTRIFUGE_SCREEN_HANDLER =
-            Registry.register(Registries.SCREEN_HANDLER, MonsterBreeder.identifier("centrifuge_screen_handler"),
+            Registry.register(Registries.SCREEN_HANDLER, MonsterBreeder.id("centrifuge_screen_handler"),
                     new ExtendedScreenHandlerType<>(CentrifugeScreenHandler::new, BlockPos.PACKET_CODEC));
 
     public static final ScreenHandlerType<BioReactorChamberScreenHandler> BIO_REACTOR_CHAMBER_SCREEN_HANDLER =
-            Registry.register(Registries.SCREEN_HANDLER, MonsterBreeder.identifier("bio_reactor_screen_handler"),
+            Registry.register(Registries.SCREEN_HANDLER, MonsterBreeder.id("bio_reactor_screen_handler"),
                     new ExtendedScreenHandlerType<>(BioReactorChamberScreenHandler::new, BlockPos.PACKET_CODEC));
 
     public static final ScreenHandlerType<GrowthChamberScreenHandler> GROWTH_CHAMBER_SCREEN_HANDLER =
-            Registry.register(Registries.SCREEN_HANDLER, MonsterBreeder.identifier("growth_screen_handler"),
+            Registry.register(Registries.SCREEN_HANDLER, MonsterBreeder.id("growth_screen_handler"),
                     new ExtendedScreenHandlerType<>(GrowthChamberScreenHandler::new, BlockPos.PACKET_CODEC));
 
     @SuppressWarnings("EmptyMethod")

@@ -93,7 +93,7 @@ public class SyringeItem extends Item {
             if (player instanceof ServerPlayerEntity serverPlayer) {
                 ModCriteria.EXTRACTED_BLOOD.trigger(serverPlayer, mobType);
                 if (purity >= 100) {
-                    AdvancementUtil.grant(serverPlayer, AdvancementUtil.get(serverPlayer.server, MonsterBreeder.identifier("extract_pure_blood")));
+                    AdvancementUtil.grant(serverPlayer, AdvancementUtil.get(serverPlayer.server, MonsterBreeder.id("extract_pure_blood")));
                 }
             }
 

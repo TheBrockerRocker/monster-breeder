@@ -11,5 +11,5 @@ public class ModConfig extends MidnightConfig {
 	@Entry(category = GAMEPLAY, min = 0.1, max = 2, isSlider = true) public static float bloodPurityModifier = 1;
 
 	@Entry(category = GAMEPLAY) public static boolean shouldZombieCreepersDropTntOnDeath = true;
-	@Entry(category = GAMEPLAY, min = 10, max = 100, isSlider = true) public static int zombieCreeperDropChance = 50;
+	@Entry(category = GAMEPLAY, min = 10, max = 100, isSlider = true) public static int zombieCreeperDropChance = 30;
 }

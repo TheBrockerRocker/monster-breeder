@@ -17,7 +17,6 @@ public class ModEntityTagProvider extends FabricTagProvider<EntityType<?>> {
 	@Override
 	protected void configure(RegistryWrapper.WrapperLookup wrapperLookup) {
 		getOrCreateTagBuilder(ModEntityTypeTags.BOSSES)
-				.add(EntityType.ENDER_DRAGON, EntityType.WITHER)
-				.setReplace(false);
+				.add(EntityType.ENDER_DRAGON, EntityType.WITHER);
 	}
 }

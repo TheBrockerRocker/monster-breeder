@@ -9,6 +9,6 @@ public interface ModEntityTypeTags {
 	TagKey<EntityType<?>> BOSSES = of("bosses");
 
 	private static TagKey<EntityType<?>> of(String id) {
-		return TagKey.of(RegistryKeys.ENTITY_TYPE, MonsterBreeder.identifier(id));
+		return TagKey.of(RegistryKeys.ENTITY_TYPE, MonsterBreeder.id(id));
 	}
 }

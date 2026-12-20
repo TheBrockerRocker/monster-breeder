@@ -1,20 +1,19 @@
 {
   "variants": {
-    "facing=north": {
-      "model": "monster_breeder:block/growth_chamber",
-      "y": 180
-    },
     "facing=east": {
       "model": "monster_breeder:block/growth_chamber",
-      "y": 270
+      "y": 90
+    },
+    "facing=north": {
+      "model": "monster_breeder:block/growth_chamber"
     },
     "facing=south": {
       "model": "monster_breeder:block/growth_chamber",
-      "y": 0
+      "y": 180
     },
     "facing=west": {
       "model": "monster_breeder:block/growth_chamber",
-      "y": 90
+      "y": 270
     }
   }
 }

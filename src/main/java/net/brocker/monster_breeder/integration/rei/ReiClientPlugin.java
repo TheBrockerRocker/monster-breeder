@@ -131,7 +131,7 @@ public class ReiClientPlugin implements REIClientPlugin {
     @Override
 	public void registerCollapsibleEntries(CollapsibleEntryRegistry registry) {
 		registry.group(
-				MonsterBreeder.identifier("dna_samples"),
+				MonsterBreeder.id("dna_samples"),
 				Text.translatable("monster_breeder.dna_samples"),
 				DnaUtil.getRegistry()
 						.getKeys()
@@ -161,7 +161,7 @@ public class ReiClientPlugin implements REIClientPlugin {
 						})
 				);
 		registry.group(
-				MonsterBreeder.identifier("blood_samples"),
+				MonsterBreeder.id("blood_samples"),
 				Text.translatable("monster_breeder.blood_samples"),
 				bloodSampleEntryStacks
 		);

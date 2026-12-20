@@ -10,7 +10,7 @@ import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.math.MathHelper;
 
 public class ZombieCreeperModel<T extends ZombieCreeperEntity> extends SinglePartEntityModel<T> {
-	public static final EntityModelLayer LAYER = new EntityModelLayer(MonsterBreeder.identifier("zombie_creeper"), "main");
+	public static final EntityModelLayer LAYER = new EntityModelLayer(MonsterBreeder.id("zombie_creeper"), "main");
 
 	private final ModelPart root;
 	private final ModelPart head;

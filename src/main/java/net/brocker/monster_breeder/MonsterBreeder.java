@@ -117,7 +117,7 @@ public class MonsterBreeder implements ModInitializer{
 
     private void addCommandArgumentTypes() {
         ArgumentTypeRegistry.registerArgumentType(
-                identifier("dna_identifier"),
+                id("dna_identifier"),
                 DnaIdentifierArgumentType.class,
                 ConstantArgumentSerializer.of(DnaIdentifierArgumentType::new)
         );
@@ -165,7 +165,7 @@ public class MonsterBreeder implements ModInitializer{
         });
     }
 
-    public static Identifier identifier(String path) {
+    public static Identifier id(String path) {
         return Identifier.of(MOD_ID, path);
     }
 }

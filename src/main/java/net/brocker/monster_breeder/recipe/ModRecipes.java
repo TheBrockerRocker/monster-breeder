@@ -8,20 +8,20 @@ import net.minecraft.registry.Registry;
 
 public class ModRecipes {
 	public static final RecipeSerializer<BioReactionRecipe> BIO_REACTION_SERIALIZER = Registry.register(
-			Registries.RECIPE_SERIALIZER, MonsterBreeder.identifier("bio_reaction"),
+			Registries.RECIPE_SERIALIZER, MonsterBreeder.id("bio_reaction"),
 			new BioReactionRecipe.Serializer());
 	public static final RecipeType<BioReactionRecipe> BIO_REACTION_TYPE = Registry.register(
-			Registries.RECIPE_TYPE, MonsterBreeder.identifier("bio_reaction"), new RecipeType<BioReactionRecipe>() {
+			Registries.RECIPE_TYPE, MonsterBreeder.id("bio_reaction"), new RecipeType<BioReactionRecipe>() {
 				@Override
 				public String toString() {
 					return "bio_reaction";
 				}
 			});
 	public static final RecipeSerializer<GrowthRecipe> GROWTH_SERIALIZER = Registry.register(
-			Registries.RECIPE_SERIALIZER, MonsterBreeder.identifier("growth"),
+			Registries.RECIPE_SERIALIZER, MonsterBreeder.id("growth"),
 			new GrowthRecipe.Serializer());
 	public static final RecipeType<GrowthRecipe> GROWTH_TYPE = Registry.register(
-			Registries.RECIPE_TYPE, MonsterBreeder.identifier("growth"), new RecipeType<GrowthRecipe>() {
+			Registries.RECIPE_TYPE, MonsterBreeder.id("growth"), new RecipeType<GrowthRecipe>() {
 				@Override
 				public String toString() {
 					return "growth";
