@@ -3,8 +3,8 @@
 	"credit": "Made with Blockbench",
 	"texture_size": [128, 128],
 	"textures": {
-		"0": "mod_textures/t_bio-reaction_Chamber",
-		"particle": "mod_textures/t_bio-reaction_Chamber"
+		"0": "monster_breeder:block/bio_reaction_chamber",
+		"particle": "block/iron_block"
 	},
 	"elements": [
 		{
@@ -165,7 +165,7 @@
 		{
 			"from": [11, 5, 5],
 			"to": [12, 11, 11],
-			"rotation": {"angle": 0, "axis": "z", "origin": [7, 8, 8]},
+			"rotation": {"angle": 0, "axis": "y", "origin": [7, 8, 8]},
 			"faces": {
 				"north": {"uv": [4, 3, 4.125, 3.75], "texture": "#0"},
 				"east": {"uv": [2.25, 5.5, 3, 6.25], "texture": "#0"},
@@ -178,7 +178,7 @@
 		{
 			"from": [4, 5, 5],
 			"to": [5, 11, 11],
-			"rotation": {"angle": 0, "axis": "z", "origin": [9, 8, 8]},
+			"rotation": {"angle": 0, "axis": "y", "origin": [9, 8, 8]},
 			"faces": {
 				"north": {"uv": [2.875, 6.875, 3, 7.625], "texture": "#0"},
 				"east": {"uv": [3, 5.5, 3.75, 6.25], "texture": "#0"},
@@ -255,20 +255,17 @@
 			"scale": [0.3, 0.3, 0.3]
 		},
 		"gui": {
-			"rotation": [15, 2, 0],
-			"scale": [0.8, 0.8, 0.9]
+			"rotation": [30, -135, 0],
+			"scale": [0.625, 0.625, 0.625]
 		},
 		"head": {
 			"rotation": [0, -180, 0]
 		},
 		"fixed": {
-			"rotation": [158.25, 0, -180],
-			"translation": [0, 1, 1.75],
-			"scale": [0.75, 0.75, 0.75]
+			"scale": [0.5, 0.5, 0.5]
 		},
 		"on_shelf": {
-			"rotation": [23.25, 0, 0],
-			"translation": [0, 7.5, -2.75]
+			"rotation": [0, -180, 0]
 		}
 	},
 	"groups": [

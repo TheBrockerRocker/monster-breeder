@@ -21,6 +21,7 @@ public class ModBlocks {
     public static final Block CENTRIFUGE = registerBlock("centrifuge",
             new CentrifugeBlock(AbstractBlock.Settings.create().strength(1.5F, 6.0F).sounds(BlockSoundGroup.METAL).nonOpaque().requiresTool()));
 
+    // TODO: Add the glowing texture
     public static final Block BIO_REACTION_CHAMBER = registerBlock("bio_reaction_chamber",
             new BioReactionChamberBlock(AbstractBlock.Settings.create().strength(1.5F, 6.0F).sounds(BlockSoundGroup.METAL).nonOpaque().requiresTool()));
 

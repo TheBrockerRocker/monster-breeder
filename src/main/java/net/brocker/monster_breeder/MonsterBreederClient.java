@@ -2,6 +2,7 @@ package net.brocker.monster_breeder;
 
 import net.brocker.monster_breeder.api.Dna;
 import net.brocker.monster_breeder.api.util.DnaUtil;
+import net.brocker.monster_breeder.block.ModBlocks;
 import net.brocker.monster_breeder.blockentity.ModBlockEntities;
 import net.brocker.monster_breeder.blockentity.renderer.DnaAltarBlockEntityRenderer;
 import net.brocker.monster_breeder.entity.ModEntities;
@@ -11,11 +12,13 @@ import net.brocker.monster_breeder.screen.ModScreenHandlers;
 import net.brocker.monster_breeder.screen.custom.BioReactorChamberScreen;
 import net.brocker.monster_breeder.screen.custom.GrowthChamberScreen;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.gui.screen.ingame.HandledScreens;
 import net.minecraft.client.item.ModelPredicateProviderRegistry;
+import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.block.entity.BlockEntityRendererFactories;
 
 public class MonsterBreederClient implements ClientModInitializer {
@@ -24,6 +27,7 @@ public class MonsterBreederClient implements ClientModInitializer {
         addScreenHandlers();
         addBlockEntityRenderers();
         addEntityRenderers();
+        addRenderLayers();
         addColorProviders();
         addModelPredicates();
         addEntityModelLayers();
@@ -44,6 +48,10 @@ public class MonsterBreederClient implements ClientModInitializer {
 
         EntityRendererRegistry.register(ModEntities.SYRINGE_ARROW, SyringeArrowEntityRenderer::new);
         EntityRendererRegistry.register(ModEntities.MINI_TNT, MiniTntEntityRenderer::new);
+    }
+
+    private void addRenderLayers() {
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.BIO_REACTION_CHAMBER, RenderLayer.getTranslucent());
     }
 
     private void addColorProviders() {
