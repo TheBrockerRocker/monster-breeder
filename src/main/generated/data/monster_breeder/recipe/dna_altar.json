@@ -12,7 +12,7 @@
       "item": "minecraft:gold_block"
     },
     "S": {
-      "item": "minecraft:stone_bricks"
+      "item": "minecraft:cracked_stone_bricks"
     }
   },
   "pattern": [
