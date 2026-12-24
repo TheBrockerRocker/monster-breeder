@@ -51,7 +51,11 @@ public class MonsterBreederClient implements ClientModInitializer {
     }
 
     private void addRenderLayers() {
-        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.BIO_REACTION_CHAMBER, RenderLayer.getTranslucent());
+        BlockRenderLayerMap map = BlockRenderLayerMap.INSTANCE;
+        RenderLayer translucent = RenderLayer.getTranslucent();
+
+        map.putBlock(ModBlocks.BIO_REACTION_CHAMBER, translucent);
+        map.putBlock(ModBlocks.GROWTH_CHAMBER, translucent);
     }
 
     private void addColorProviders() {
